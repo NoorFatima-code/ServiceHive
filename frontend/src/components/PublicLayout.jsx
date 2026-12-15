@@ -1,3 +1,4 @@
+import { LanguageSwitch, t } from '../i18n'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, ArrowRight, LogOut } from 'lucide-react'
@@ -35,33 +36,35 @@ export function PublicLayout({ children }) {
       <div className="container nav-inner">
         <Logo />
         <nav id="main-navigation" className={`main-nav ${menuOpen ? 'nav-open' : ''}`}>
-          <NavLink to="/services" onClick={() => setMenuOpen(false)}>Services</NavLink>
-          <NavLink to="/workers" onClick={() => setMenuOpen(false)}>Find a professional</NavLink>
-          <NavLink to="/marketplace" onClick={() => setMenuOpen(false)}>How it works</NavLink>
+          <NavLink to="/services" onClick={() => setMenuOpen(false)}>{t("Services")}</NavLink>
+          <NavLink to="/workers" onClick={() => setMenuOpen(false)}>{t("Find a professional")}</NavLink>
+          <NavLink to="/marketplace" onClick={() => setMenuOpen(false)}>{t("How it works")}</NavLink>
           {user?.role === 'worker'
-            ? <NavLink to="/worker" onClick={() => setMenuOpen(false)}>My workspace</NavLink>
-            : !user && <NavLink to="/register?role=worker" onClick={() => setMenuOpen(false)}>For professionals</NavLink>}
+            ? <NavLink to="/worker" onClick={() => setMenuOpen(false)}>{t("My workspace")}</NavLink>
+            : !user && <NavLink to="/register?role=worker" onClick={() => setMenuOpen(false)}>{t("For professionals")}</NavLink>}
           <div className="mobile-nav-actions">
+            <LanguageSwitch />
             {user
               ? <>
-                <Button to={workspacePathForRole(user.role)}>{user.fullName || 'My workspace'}</Button>
-                <Button onClick={handleLogout} variant="ghost">Log out <LogOut size={15} /></Button>
+                <Button to={workspacePathForRole(user.role)}>{user.fullName || t('My workspace')}</Button>
+                <Button onClick={handleLogout} variant="ghost">{t("Log out")} <LogOut size={15} /></Button>
               </>
               : <>
-                <Button to="/login" variant="ghost">Log in</Button>
-                <Button to="/register">Join us <ArrowRight size={16} /></Button>
+                <Button to="/login" variant="ghost">{t("Log in")}</Button>
+                <Button to="/register">{t("Join us")} <ArrowRight size={16} /></Button>
               </>}
           </div>
         </nav>
         <div className="nav-actions">
+          <LanguageSwitch />
           {user
             ? <>
-              <Button to={workspacePathForRole(user.role)} size="sm">My workspace</Button>
-              <Button onClick={handleLogout} variant="ghost" size="sm">Log out</Button>
+              <Button to={workspacePathForRole(user.role)} size="sm">{t("My workspace")}</Button>
+              <Button onClick={handleLogout} variant="ghost" size="sm">{t("Log out")}</Button>
             </>
             : <>
-              <Button to="/login" variant="ghost" size="sm">Log in</Button>
-              <Button to="/register" size="sm">Join us <ArrowRight size={15} /></Button>
+              <Button to="/login" variant="ghost" size="sm">{t("Log in")}</Button>
+              <Button to="/register" size="sm">{t("Join us")} <ArrowRight size={15} /></Button>
             </>}
         </div>
         <button
@@ -69,7 +72,7 @@ export function PublicLayout({ children }) {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-controls="main-navigation"
           aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={menuOpen ? t('Close navigation menu') : t('Open navigation menu')}
         >{menuOpen ? <X /> : <Menu />}</button>
       </div>
     </header>
@@ -83,32 +86,32 @@ function Footer({ user }) {
     <div className="container footer-top">
       <div className="footer-brand">
         <Logo dark />
-        <p>Good help, close to home.<br />Find trusted professionals near you.</p>
-        <div className="footer-location"><span className="pulse-dot" /> Currently serving Wah Cantt</div>
+        <p>{t("Good help, close to home.")}<br />{t("Find trusted professionals near you.")}</p>
+        <div className="footer-location"><span className="pulse-dot" /> {t("Currently serving Wah Cantt")}</div>
       </div>
       <div className="footer-links">
         <div>
-          <b>Explore</b>
-          <Link to="/services">Services</Link>
-          <Link to="/packages">Monthly packages</Link>
-          <Link to="/workers">Find a professional</Link>
-          <Link to="/marketplace">How it works</Link>
+          <b>{t("Explore")}</b>
+          <Link to="/services">{t("Services")}</Link>
+          <Link to="/packages">{t("Monthly packages")}</Link>
+          <Link to="/workers">{t("Find a professional")}</Link>
+          <Link to="/marketplace">{t("How it works")}</Link>
         </div>
         {(!user || user.role === 'worker') && <div>
-          <b>{user?.role === 'worker' ? 'Workspace' : 'For professionals'}</b>
+          <b>{user?.role === 'worker' ? t('Workspace') : t('For professionals')}</b>
           {user
-            ? <Link to="/worker">My workspace</Link>
-            : <Link to="/register?role=worker">Join as an employee</Link>}
+            ? <Link to="/worker">{t("My workspace")}</Link>
+            : <Link to="/register?role=worker">{t("Join as an employee")}</Link>}
         </div>}
         <div>
-          <b>Company</b>
-          <Link to="/marketplace">About Service Hive</Link>
+          <b>{t("Company")}</b>
+          <Link to="/marketplace">{t("About Service Hive")}</Link>
         </div>
       </div>
     </div>
     <div className="container footer-bottom">
-      <span>© 2026 Service Hive. Made for better homes.</span>
-      <span>Privacy <span className="footer-separator">·</span> Terms</span>
+      <span>{t("© 2026 Service Hive. Made for better homes.")}</span>
+      <span>{t("Privacy")} <span className="footer-separator">·</span> {t("Terms")}</span>
     </div>
   </footer>
 }
